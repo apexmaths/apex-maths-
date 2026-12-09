@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ApexMath — US SAT/AP &amp; India Board Exam Math Platform</title>
+  <meta name="description" content="Clean mathematical learning platform with separate portals for US SAT/AP &amp; Business Finance (USD) and India Class 9-12 CBSE/ICSE/State Board Prep (INR)." />
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
+  <link rel="stylesheet" href="styles.css?v=20" />
+</head>
+<body>
+  <header class="site-header no-print">
+    <div class="container nav-row">
+      <a href="index.html" class="brand"><img src="assets/logo.svg" alt="" class="brand-logo" />Apex<span>Math</span></a>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">&#9776;</button>
+      <nav class="nav-links" id="nav-links">
+        <a href="index.html" class="active-page">Home</a>
+        <a href="us-prep.html">US SAT &amp; AP ($)</a>
+        <a href="india-boards.html">India Boards (&#8377;)</a>
+        <a href="calculators.html">Calculators</a>
+        <a href="graph-studio.html">Graph Studio</a>
+        <a href="store.html">Store</a>
+        <a href="coaching.html">About &amp; Coaching</a>
+        <button type="button" class="theme-toggle-btn" id="theme-toggle-btn" aria-label="Switch color theme">&#9790; Dark</button>
+        <button type="button" class="cart-nav-btn" id="open-cart-btn" aria-label="Open cart">Cart <span class="cart-badge" id="cart-count">0</span></button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Clean Atmospheric Mathematical Hero -->
+    <section class="hero no-print">
+      <div class="container hero-grid">
+        <div>
+          <span class="badge">US SAT / AP &amp; India Class 9&ndash;12 Boards</span>
+          <h1>Precision Math Practice, Calculators &amp; Study Suites</h1>
+          <p class="hero-sub">
+            Open, distraction-free workspaces built separately for <strong>US Standardized Prep &amp; Business Math</strong> and <strong>Indian Board Exam PYQ Practice</strong>.
+          </p>
+          <div class="hero-actions">
+            <a href="us-prep.html" class="btn btn-primary btn-lg">Open US Prep ($) &rarr;</a>
+            <a href="india-boards.html" class="btn btn-india btn-lg">Open India Boards (&#8377;) &rarr;</a>
+          </div>
+          <div class="trust-strip">
+            <div class="trust-item"><strong>PYQ &amp; SAT M2 Rigor</strong><span>Multi-step exam patterns</span></div>
+            <div class="trust-item"><strong>Mobile &amp; Desktop</strong><span>Adaptive workspace UI</span></div>
+            <div class="trust-item"><strong>100% Client-Side</strong><span>Zero tracking privacy</span></div>
+          </div>
+        </div>
+
+        <div class="hero-panel">
+          <div class="mini-card">
+            <div class="mini-head">
+              <span class="mini-pill" id="hero-q-board">Live Exam Challenge</span>
+              <button type="button" class="mini-refresh" id="hero-q-next">New Question &#8635;</button>
+            </div>
+            <p class="mini-question" id="hero-q-text">Loading exam problem...</p>
+            <div class="mini-solve-row">
+              <input type="text" id="hero-q-input" placeholder="Enter answer..." aria-label="Your answer" />
+              <button type="button" class="btn btn-primary btn-sm" id="hero-q-check">Check</button>
+            </div>
+            <div class="mini-actions-row">
+              <button type="button" class="link-light-btn" id="hero-q-reveal">Show Step-by-Step Solution</button>
+              <span class="mini-feedback" id="hero-q-feedback"></span>
+            </div>
+            <div class="mini-solution hidden" id="hero-q-solution"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Symmetrical 3x2 Portal Hub -->
+    <section class="portals-showcase no-print">
+      <div class="container">
+        <div class="section-head">
+          <h2>Choose Your Workspace</h2>
+          <p>Each tool opens on its own clean, dedicated page.</p>
+        </div>
+
+        <div class="portal-grid">
+          <a href="us-prep.html" class="portal-card">
+            <div>
+              <span class="portal-icon">$ / &#8747;</span>
+              <h3>US SAT, AP &amp; Business Studio</h3>
+              <p>Digital SAT Module 2 hard questions, AP Calculus, AP Statistics, and business math with inline topic search.</p>
+            </div>
+            <span class="portal-cta">Open US Studio &rarr;</span>
+          </a>
+
+          <a href="india-boards.html" class="portal-card">
+            <div>
+              <span class="portal-icon india-icon">&#8377; / &#8721;</span>
+              <h3>India Board Exam Studio (9&ndash;12)</h3>
+              <p>CBSE, ICSE/ISC &amp; State Board PYQ drills across Class 9&ndash;12 Maths &amp; Class 9&ndash;10 Science with step-by-step solutions.</p>
+            </div>
+            <span class="portal-cta">Open India Boards &rarr;</span>
+          </a>
+
+          <a href="calculators.html" class="portal-card">
+            <div>
+              <span class="portal-icon calc-icon">&#177; / %</span>
+              <h3>Precision Calculator Suite</h3>
+              <p>LCD-themed US Mortgage ($), 401(k) ($), SAT Estimator, Board % Planner, Home Loan EMI (&#8377;), and SIP (&#8377;).</p>
+            </div>
+            <span class="portal-cta">Open Calculators &rarr;</span>
+          </a>
+
+          <a href="graph-studio.html" class="portal-card">
+            <div>
+              <span class="portal-icon">f(x)</span>
+              <h3>Interactive Graph Studio</h3>
+              <p>Plot quadratic parabolas and trigonometric sine waves live with vertex, discriminant, and period readouts.</p>
+            </div>
+            <span class="portal-cta">Open Graph Studio &rarr;</span>
+          </a>
+
+          <a href="store.html" class="portal-card">
+            <div>
+              <span class="portal-icon store-icon">&#9733;</span>
+              <h3>Revision Suites &amp; Model Store</h3>
+              <p>Separated US ($) and India Board (&#8377;) downloadable PDF banks and Excel/Sheets financial models.</p>
+            </div>
+            <span class="portal-cta">Visit Storefront &rarr;</span>
+          </a>
+
+          <a href="coaching.html" class="portal-card">
+            <div>
+              <span class="portal-icon coach-icon">&#9998;</span>
+              <h3>About Himanshu &amp; 1-on-1 Coaching</h3>
+              <p>Led by a Chegg India Advanced Math SME &amp; Delhi University graduate (5+ yrs tutoring). Book coaching or grab free formulas.</p>
+            </div>
+            <span class="portal-cta">Meet the Founder &amp; Coaching &rarr;</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer no-print">
+    <div class="container footer-grid">
+      <div>
+        <a href="index.html" class="brand brand-light"><img src="assets/logo.svg" alt="" class="brand-logo" />Apex<span>Math</span></a>
+        <p class="footer-note">Multi-page US ($) and India (&#8377;) quantitative learning platform, exam-rigor generators, and spreadsheet models.</p>
+      </div>
+      <div>
+        <h4>Pages</h4>
+        <ul class="footer-links">
+          <li><a href="us-prep.html">US SAT &amp; AP Studio</a></li>
+          <li><a href="india-boards.html">India Boards (9&ndash;12)</a></li>
+          <li><a href="calculators.html">Precision Calculators</a></li>
+          <li><a href="graph-studio.html">Graph Studio</a></li>
+          <li><a href="store.html">Storefront</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Support</h4>
+        <ul class="footer-links">
+          <li><a href="coaching.html">1-on-1 Coaching &amp; FAQ</a></li>
+          <li><button type="button" class="link-btn policy-btn" data-policy="grievance">Contact &amp; Grievance Officer</button></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Legal &amp; Compliance</h4>
+        <ul class="footer-links">
+          <li><button type="button" class="link-btn policy-btn" data-policy="privacy">Privacy Policy (DPDP / COPPA)</button></li>
+          <li><button type="button" class="link-btn policy-btn" data-policy="terms">Terms &amp; IP Non-Affiliation</button></li>
+          <li><button type="button" class="link-btn policy-btn" data-policy="disclaimer">Financial &amp; Exam Disclaimer</button></li>
+          <li><button type="button" class="link-btn policy-btn" data-policy="refund">Digital Delivery &amp; Refunds</button></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; 2026 ApexMath. Independent educational software. Not affiliated with CBSE, CISCE, State Boards, or College Board.</p>
+    </div>
+  </footer>
+
+  <!-- App-Style Mobile Bottom Nav -->
+  <nav class="mobile-bottom-nav no-print" aria-label="Mobile quick navigation">
+    <a href="index.html" class="active-page"><span>&#8962;</span><span>Home</span></a>
+    <a href="us-prep.html"><span>$</span><span>US Prep</span></a>
+    <a href="india-boards.html"><span>&#8377;</span><span>Boards</span></a>
+    <a href="calculators.html"><span>&#177;</span><span>Calc</span></a>
+    <a href="store.html"><span>&#9733;</span><span>Store</span></a>
+  </nav>
+
+  <aside id="cart-drawer" class="drawer hidden no-print" aria-label="Shopping cart">
+    <div class="drawer-backdrop" id="cart-backdrop"></div>
+    <div class="drawer-panel">
+      <div class="drawer-head"><h3>Your Digital Cart</h3><button type="button" class="modal-close" id="close-cart-btn" aria-label="Close cart">&times;</button></div>
+      <div id="cart-items" class="cart-items"></div>
+      <div class="drawer-foot">
+        <div class="stat-row"><span>Order Total:</span><strong id="cart-total">&#8377;0 / $0</strong></div>
+        <p class="muted tiny-note">Instant digital delivery &bull; 14-day file guarantee</p>
+        <button type="button" class="btn btn-primary full-width" id="proceed-checkout-btn">Proceed to Instant Checkout</button>
+      </div>
+    </div>
+  </aside>
+
+  <div id="app-modal" class="modal hidden no-print" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-backdrop" id="modal-backdrop"></div>
+    <div class="modal-dialog card">
+      <div class="modal-head"><h3 id="modal-title">Details</h3><button type="button" class="modal-close" id="modal-close" aria-label="Close modal">&times;</button></div>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden no-print" role="status" aria-live="polite"></div>
+
+  <script src="topics.js?v=18"></script>
+  <script src="app.js?v=20"></script>
+</body>
+</html>

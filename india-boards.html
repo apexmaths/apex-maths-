@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>India Board Exam Studio (Class 9–12 Maths &amp; 9–10 Science) — ApexMath</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
+  <link rel="stylesheet" href="styles.css?v=20" />
+</head>
+<body>
+  <header class="site-header no-print">
+    <div class="container nav-row">
+      <a href="index.html" class="brand"><img src="assets/logo.svg" alt="" class="brand-logo" />Apex<span>Math</span></a>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">&#9776;</button>
+      <nav class="nav-links" id="nav-links">
+        <a href="index.html">Home</a>
+        <a href="us-prep.html">US SAT &amp; AP ($)</a>
+        <a href="india-boards.html" class="active-page">India Boards (&#8377;)</a>
+        <a href="calculators.html">Calculators</a>
+        <a href="graph-studio.html">Graph Studio</a>
+        <a href="store.html">Store</a>
+        <a href="coaching.html">About &amp; Coaching</a>
+        <button type="button" class="theme-toggle-btn" id="theme-toggle-btn" aria-label="Switch color theme">&#9790; Dark</button>
+        <button type="button" class="cart-nav-btn" id="open-cart-btn">Cart <span class="cart-badge" id="cart-count">0</span></button>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-hero india-hero no-print">
+    <div class="container">
+      <span class="badge">Class 9&ndash;12 Maths &amp; Class 9&ndash;10 Science &bull; CBSE, ICSE / ISC &amp; State Boards</span>
+      <h1>Board Exam PYQ-Pattern Practice Studio</h1>
+      <p>Generate authentic 3-mark, 5-mark, Physics/Chemistry numericals, Biology diagrams/crosses, and Case Study problems — with detailed step-by-step solutions and PDF export.</p>
+    </div>
+  </section>
+
+  <main class="section">
+    <div class="container">
+      <div class="section-head-row no-print">
+        <div>
+          <h2>Exam Practice Studio</h2>
+          <p>Click inside the search box to select any chapter directly inside the dropdown.</p>
+        </div>
+        <div class="mode-switch" role="group" aria-label="India Studio display mode">
+          <button type="button" class="mode-btn active" data-studio="in" data-mode="quiz">Interactive Quiz Mode</button>
+          <button type="button" class="mode-btn" data-studio="in" data-mode="paper">Printable PDF Paper</button>
+        </div>
+      </div>
+
+      <div class="card no-print studio-controls">
+        <div class="studio-track-pills" id="in-track-pills" role="group" aria-label="Filter by Class and Subject">
+          <button type="button" class="pill-btn active" data-track="all">All Subjects (9&ndash;12)</button>
+          <button type="button" class="pill-btn" data-track="class10">Class 10 Maths</button>
+          <button type="button" class="pill-btn" data-track="sci10">Class 10 Science</button>
+          <button type="button" class="pill-btn" data-track="class12">Class 12 Maths</button>
+          <button type="button" class="pill-btn" data-track="class9">Class 9 Maths</button>
+          <button type="button" class="pill-btn" data-track="sci9">Class 9 Science</button>
+          <button type="button" class="pill-btn" data-track="class11">Class 11 Maths</button>
+        </div>
+
+        <div class="studio-grid-unified">
+          <label>
+            <span>1. Choose Subject</span>
+            <select id="in-subject-select"></select>
+          </label>
+
+          <div class="combo-field">
+            <label for="in-topic-input"><span>2. Search or Choose Chapter / Topic</span></label>
+            <div class="combo-box" id="in-topic-combo">
+              <input type="text" id="in-topic-input" placeholder="Click or type chapter (e.g., Quadratics, Integrals, Optics)..." autocomplete="off" />
+              <button type="button" id="in-topic-toggle" class="combo-arrow" aria-label="Show Indian Board topics">&#9662;</button>
+              <div id="in-topic-menu" class="combo-menu hidden" role="listbox"></div>
+            </div>
+          </div>
+
+          <label>
+            <span>Board Difficulty</span>
+            <select id="in-ws-level">
+              <option value="hard" selected>Board PYQ (3&ndash;5 Mark &amp; Hard)</option>
+              <option value="all">Mixed (All Levels)</option>
+              <option value="standard">1&ndash;2 Mark Concept Drills</option>
+            </select>
+          </label>
+
+          <label>
+            <span>Questions per Set</span>
+            <select id="in-ws-count">
+              <option value="5">5 Questions</option>
+              <option value="10" selected>10 Questions</option>
+              <option value="15">15 Questions</option>
+              <option value="20">20 Questions</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="studio-actions">
+          <button id="in-btn-gen" class="btn btn-india" type="button">Generate Fresh Set &#8635;</button>
+          <button id="in-btn-key" class="btn btn-outline" type="button">Show / Hide Stepwise Key</button>
+          <button id="in-btn-print" class="btn btn-dark" type="button">Export / Print PDF</button>
+          <a href="store.html" class="btn btn-outline">Board PDF Packs (&#8377;129+) &rarr;</a>
+        </div>
+      </div>
+
+      <div id="in-quiz-view" class="no-print">
+        <div class="quiz-scorebar card">
+          <div>
+            <strong id="in-quiz-title">Class 9&ndash;12 Board Mixed Practice</strong>
+            <span class="muted">CBSE &amp; ICSE question patterns shuffle automatically on every Generate click</span>
+          </div>
+          <div class="score-pill">Checked: <strong id="in-checked">0</strong> | Correct: <strong id="in-correct">0</strong></div>
+        </div>
+        <div id="in-quiz-cards" class="quiz-cards-grid"></div>
+      </div>
+
+      <div id="in-paper-view" class="card worksheet-sheet hidden">
+        <div class="ws-header">
+          <div>
+            <h3 id="in-paper-title">Board Practice Paper</h3>
+            <p class="muted">ApexMath India Boards &nbsp;|&nbsp; Student: ______________________ &nbsp;&nbsp; Date: __________</p>
+          </div>
+          <div class="ws-score">Items: <span id="in-paper-total">10</span></div>
+        </div>
+        <ol id="in-paper-questions" class="ws-list"></ol>
+        <div id="in-paper-answers" class="ws-answers">
+          <hr />
+          <h4>Stepwise Marking Key &amp; Solutions</h4>
+          <ol id="in-paper-answers-list" class="ws-list"></ol>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer no-print">
+    <div class="container footer-grid">
+      <div><a href="index.html" class="brand brand-light"><img src="assets/logo.svg" alt="" class="brand-logo" />Apex<span>Math</span></a><p class="footer-note">Independent Board Exam Practice Studio for Class 9&ndash;12.</p></div>
+      <div><h4>Pages</h4><ul class="footer-links"><li><a href="index.html">Home</a></li><li><a href="us-prep.html">US SAT &amp; AP ($)</a></li><li><a href="calculators.html">Calculators</a></li><li><a href="graph-studio.html">Graph Studio</a></li><li><a href="store.html">Store</a></li></ul></div>
+      <div><h4>Support</h4><ul class="footer-links"><li><a href="coaching.html">About &amp; Coaching</a></li><li><button type="button" class="link-btn policy-btn" data-policy="grievance">Contact &amp; Grievance Officer</button></li></ul></div>
+      <div><h4>Legal &amp; Compliance</h4><ul class="footer-links"><li><button type="button" class="link-btn policy-btn" data-policy="privacy">Privacy Policy (DPDP / COPPA)</button></li><li><button type="button" class="link-btn policy-btn" data-policy="terms">Terms &amp; IP Non-Affiliation</button></li><li><button type="button" class="link-btn policy-btn" data-policy="disclaimer">Financial &amp; Exam Disclaimer</button></li><li><button type="button" class="link-btn policy-btn" data-policy="refund">Digital Delivery &amp; Refunds</button></li></ul></div>
+    </div>
+    <div class="container footer-bottom"><p>&copy; 2026 ApexMath. Independent educational software. Not affiliated with CBSE, CISCE, State Boards, or College Board.</p></div>
+  </footer>
+
+  <aside id="cart-drawer" class="drawer hidden no-print"><div class="drawer-backdrop" id="cart-backdrop"></div><div class="drawer-panel"><div class="drawer-head"><h3>Your Digital Cart</h3><button type="button" class="modal-close" id="close-cart-btn">&times;</button></div><div id="cart-items" class="cart-items"></div><div class="drawer-foot"><div class="stat-row"><span>Order Total:</span><strong id="cart-total">&#8377;0</strong></div><button type="button" class="btn btn-primary full-width" id="proceed-checkout-btn">Proceed to Instant Checkout</button></div></div></aside>
+  <div id="app-modal" class="modal hidden no-print"><div class="modal-backdrop" id="modal-backdrop"></div><div class="modal-dialog card"><div class="modal-head"><h3 id="modal-title">Details</h3><button type="button" class="modal-close" id="modal-close">&times;</button></div><div id="modal-body"></div></div></div>
+  <div id="toast" class="toast hidden no-print"></div>
+
+  <nav class="mobile-bottom-nav no-print" aria-label="Mobile quick navigation">
+    <a href="index.html"><span>&#8962;</span><span>Home</span></a>
+    <a href="us-prep.html"><span>$</span><span>US Prep</span></a>
+    <a href="india-boards.html" class="active-page"><span>&#8377;</span><span>Boards</span></a>
+    <a href="calculators.html"><span>&#177;</span><span>Calc</span></a>
+    <a href="store.html"><span>&#9733;</span><span>Store</span></a>
+  </nav>
+
+  <script src="topics.js?v=18"></script>
+  <script src="app.js?v=20"></script>
+</body>
+</html>

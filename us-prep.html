@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>US SAT, AP &amp; Business Math Studio — ApexMath</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
+  <link rel="stylesheet" href="styles.css?v=20" />
+</head>
+<body>
+  <header class="site-header no-print">
+    <div class="container nav-row">
+      <a href="index.html" class="brand"><img src="assets/logo.svg" alt="" class="brand-logo" />Apex<span>Math</span></a>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">&#9776;</button>
+      <nav class="nav-links" id="nav-links">
+        <a href="index.html">Home</a>
+        <a href="us-prep.html" class="active-page">US SAT &amp; AP ($)</a>
+        <a href="india-boards.html">India Boards (&#8377;)</a>
+        <a href="calculators.html">Calculators</a>
+        <a href="graph-studio.html">Graph Studio</a>
+        <a href="store.html">Store</a>
+        <a href="coaching.html">About &amp; Coaching</a>
+        <button type="button" class="theme-toggle-btn" id="theme-toggle-btn" aria-label="Switch color theme">&#9790; Dark</button>
+        <button type="button" class="cart-nav-btn" id="open-cart-btn">Cart <span class="cart-badge" id="cart-count">0</span></button>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-hero no-print">
+    <div class="container">
+      <span class="badge">US Standardized &amp; Business Quant &bull; USD ($)</span>
+      <h1>US SAT Hard Module 2, AP Calculus &amp; AP Statistics Studio</h1>
+      <p>Practice multi-step Digital SAT problems, AP Calculus FTC/Related Rates, AP Statistics inference, and US business unit economics — with inline search and printable PDF mode.</p>
+    </div>
+  </section>
+
+  <main class="section">
+    <div class="container">
+      <div class="section-head-row no-print">
+        <div>
+          <h2>US Exam Practice Studio</h2>
+          <p>Click inside the search bar to select any US topic, or filter by SAT/AP Hard rigor.</p>
+        </div>
+        <div class="mode-switch" role="group" aria-label="US Studio display mode">
+          <button type="button" class="mode-btn active" data-studio="us" data-mode="quiz">Interactive Quiz Mode</button>
+          <button type="button" class="mode-btn" data-studio="us" data-mode="paper">Printable PDF Paper</button>
+        </div>
+      </div>
+
+      <div class="card no-print studio-controls">
+        <div class="studio-track-pills" id="us-track-pills" role="group" aria-label="Filter US tracks">
+          <button type="button" class="pill-btn active" data-track="all">All US Topics</button>
+          <button type="button" class="pill-btn" data-track="us">SAT &amp; AP Prep</button>
+          <button type="button" class="pill-btn" data-track="global">US Quant &amp; Finance</button>
+        </div>
+
+        <div class="studio-grid-unified">
+          <label>
+            <span>1. Choose Subject</span>
+            <select id="us-subject-select"></select>
+          </label>
+
+          <div class="combo-field">
+            <label for="us-topic-input"><span>2. Search or Choose Topic</span></label>
+            <div class="combo-box" id="us-topic-combo">
+              <input type="text" id="us-topic-input" placeholder="Click or type US topic (e.g., SAT, AP Calc, ROAS)..." autocomplete="off" />
+              <button type="button" id="us-topic-toggle" class="combo-arrow" aria-label="Show US topics">&#9662;</button>
+              <div id="us-topic-menu" class="combo-menu hidden" role="listbox"></div>
+            </div>
+          </div>
+
+          <label>
+            <span>Difficulty Level</span>
+            <select id="us-ws-level">
+              <option value="hard" selected>SAT Hard M2 / AP Rigor</option>
+              <option value="all">Mixed (All Levels)</option>
+              <option value="standard">Core Concept Drills</option>
+            </select>
+          </label>
+
+          <label>
+            <span>Questions per Set</span>
+            <select id="us-ws-count">
+              <option value="5">5 Questions</option>
+              <option value="10" selected>10 Questions</option>
+              <option value="15">15 Questions</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="studio-actions">
+          <button id="us-btn-gen" class="btn btn-primary" type="button">Generate Fresh Set &#8635;</button>
+          <button id="us-btn-key" class="btn btn-outline" type="button">Show / Hide Answer Key</button>
+          <button id="us-btn-print" class="btn btn-dark" type="button">Export / Print PDF</button>
+          <a href="store.html" class="btn btn-outline">Get Full US SAT/AP Pack ($12) &rarr;</a>
+        </div>
+      </div>
+
+      <div id="us-quiz-view" class="no-print">
+        <div class="quiz-scorebar card">
+          <div>
+            <strong id="us-quiz-title">US Mixed Practice Set</strong>
+            <span class="muted">Multi-step exam formats shuffle on every Generate click</span>
+          </div>
+          <div class="score-pill">Checked: <strong id="us-checked">0</strong> | Correct: <strong id="us-correct">0</strong></div>
+        </div>
+        <div id="us-quiz-cards" class="quiz-cards-grid"></div>
+      </div>
+
+      <div id="us-paper-view" class="card worksheet-sheet hidden">
+        <div class="ws-header">
+          <div>
+            <h3 id="us-paper-title">US Practice Paper</h3>
+            <p class="muted">ApexMath US Prep &nbsp;|&nbsp; Student: ______________________ &nbsp;&nbsp; Date: __________</p>
+          </div>
+          <div class="ws-score">Items: <span id="us-paper-total">10</span></div>
+        </div>
+        <ol id="us-paper-questions" class="ws-list"></ol>
+        <div id="us-paper-answers" class="ws-answers">
+          <hr />
+          <h4>Answer Key &amp; Detailed Step-by-Step Solutions</h4>
+          <ol id="us-paper-answers-list" class="ws-list"></ol>
+        </div>
+      </div>
+
+      <!-- Guided Homework Walkthrough & Personal Doubt Solving (Chegg-Style Q&A) -->
+      <section id="us-doubt-help" class="card doubt-box no-print">
+        <div class="grid-2">
+          <div>
+            <span class="badge badge-dark">Guided Walkthroughs &bull; By Chegg India Advanced Math SME</span>
+            <h2>Personal Doubt Solving &amp; Guided Homework Help</h2>
+            <p class="muted">
+              Stuck on a tough College Calculus, Linear Algebra, Statistics, or SAT problem? Submit your specific question to receive a <strong>detailed, line-by-line conceptual walkthrough</strong> written by Himanshu (Chegg India Advanced Math SME, 5+ years tutoring).
+            </p>
+            <ul class="check-list">
+              <li>Complete step-by-step derivations (no skipped algebra)</li>
+              <li>Written PDF walkthrough or live 1-on-1 Zoom/Meet session</li>
+              <li><strong>Academic Integrity Notice:</strong> Guided study aid for conceptual learning only &mdash; not for graded exam cheating or violating school honor codes</li>
+            </ul>
+          </div>
+          <form id="us-doubt-form" class="form-stack">
+            <label>
+              Subject / Course
+              <select id="doubt-subject">
+                <option value="Calculus I / II / III">Calculus I / II / III (AP &amp; College)</option>
+                <option value="College Algebra &amp; Precalculus">College Algebra &amp; Precalculus</option>
+                <option value="Linear Algebra &amp; Differential Eq">Linear Algebra &amp; Differential Equations</option>
+                <option value="Probability &amp; AP Statistics">Probability &amp; AP Statistics</option>
+                <option value="Digital SAT Math">Digital SAT Math</option>
+              </select>
+            </label>
+            <label>
+              Walkthrough Format
+              <select id="doubt-format">
+                <option value="24-hr Written Step-by-Step Solution">24-hr Written Step-by-Step Walkthrough</option>
+                <option value="Live 1-on-1 Guided Session">Live 1-on-1 Concept Session</option>
+              </select>
+            </label>
+            <label>
+              Your Email
+              <input type="email" id="doubt-email" placeholder="student@university.edu" required />
+            </label>
+            <label>
+              Paste Your Question or Topic
+              <textarea id="doubt-question" rows="3" placeholder="Paste the exact equation, proof, or problem you want explained step by step..." required></textarea>
+            </label>
+            <label class="checkbox-row">
+              <input type="checkbox" required />
+              <span>I confirm I am 18+ (or have guardian permission) and will use this walkthrough strictly as a personal study guide under academic integrity rules.</span>
+            </label>
+            <button type="submit" class="btn btn-primary">Submit Guided Doubt Ticket</button>
+            <p id="doubt-status" class="form-feedback hidden"></p>
+          </form>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer no-print">
+    <div class="container footer-grid">
+      <div><a href="index.html" class="brand brand-light"><img src="assets/logo.svg" alt="" class="brand-logo" />Apex<span>Math</span></a><p class="footer-note">US Standardized Exam &amp; Quantitative Finance Studio.</p></div>
+      <div><h4>Pages</h4><ul class="footer-links"><li><a href="index.html">Home</a></li><li><a href="india-boards.html">India Boards (&#8377;)</a></li><li><a href="calculators.html">Calculators</a></li><li><a href="graph-studio.html">Graph Studio</a></li><li><a href="store.html">Store</a></li></ul></div>
+      <div><h4>Support</h4><ul class="footer-links"><li><a href="coaching.html">About &amp; Coaching</a></li><li><button type="button" class="link-btn policy-btn" data-policy="grievance">Contact &amp; Grievance Officer</button></li></ul></div>
+      <div><h4>Legal &amp; Compliance</h4><ul class="footer-links"><li><button type="button" class="link-btn policy-btn" data-policy="privacy">Privacy Policy (DPDP / COPPA)</button></li><li><button type="button" class="link-btn policy-btn" data-policy="terms">Terms &amp; IP Non-Affiliation</button></li><li><button type="button" class="link-btn policy-btn" data-policy="disclaimer">Financial &amp; Exam Disclaimer</button></li><li><button type="button" class="link-btn policy-btn" data-policy="refund">Digital Delivery &amp; Refunds</button></li></ul></div>
+    </div>
+    <div class="container footer-bottom"><p>&copy; 2026 ApexMath. Independent educational software. Not affiliated with CBSE, CISCE, State Boards, or College Board.</p></div>
+  </footer>
+
+  <aside id="cart-drawer" class="drawer hidden no-print"><div class="drawer-backdrop" id="cart-backdrop"></div><div class="drawer-panel"><div class="drawer-head"><h3>Your Digital Cart</h3><button type="button" class="modal-close" id="close-cart-btn">&times;</button></div><div id="cart-items" class="cart-items"></div><div class="drawer-foot"><div class="stat-row"><span>Order Total:</span><strong id="cart-total">$0</strong></div><button type="button" class="btn btn-primary full-width" id="proceed-checkout-btn">Proceed to Instant Checkout</button></div></div></aside>
+  <div id="app-modal" class="modal hidden no-print"><div class="modal-backdrop" id="modal-backdrop"></div><div class="modal-dialog card"><div class="modal-head"><h3 id="modal-title">Details</h3><button type="button" class="modal-close" id="modal-close">&times;</button></div><div id="modal-body"></div></div></div>
+  <div id="toast" class="toast hidden no-print"></div>
+
+  <nav class="mobile-bottom-nav no-print" aria-label="Mobile quick navigation">
+    <a href="index.html"><span>&#8962;</span><span>Home</span></a>
+    <a href="us-prep.html" class="active-page"><span>$</span><span>US Prep</span></a>
+    <a href="india-boards.html"><span>&#8377;</span><span>Boards</span></a>
+    <a href="calculators.html"><span>&#177;</span><span>Calc</span></a>
+    <a href="store.html"><span>&#9733;</span><span>Store</span></a>
+  </nav>
+
+  <script src="topics.js?v=18"></script>
+  <script src="app.js?v=20"></script>
+</body>
+</html>

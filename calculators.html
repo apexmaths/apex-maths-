@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Precision Calculator Suite — ApexMath</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
+  <link rel="stylesheet" href="styles.css?v=20" />
+</head>
+<body>
+  <header class="site-header no-print">
+    <div class="container nav-row">
+      <a href="index.html" class="brand"><img src="assets/logo.svg" alt="" class="brand-logo" />Apex<span>Math</span></a>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">&#9776;</button>
+      <nav class="nav-links" id="nav-links">
+        <a href="index.html">Home</a>
+        <a href="us-prep.html">US SAT &amp; AP ($)</a>
+        <a href="india-boards.html">India Boards (&#8377;)</a>
+        <a href="calculators.html" class="active-page">Calculators</a>
+        <a href="graph-studio.html">Graph Studio</a>
+        <a href="store.html">Store</a>
+        <a href="coaching.html">About &amp; Coaching</a>
+        <button type="button" class="theme-toggle-btn" id="theme-toggle-btn" aria-label="Switch color theme">&#9790; Dark</button>
+        <button type="button" class="cart-nav-btn" id="open-cart-btn">Cart <span class="cart-badge" id="cart-count">0</span></button>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-hero no-print">
+    <div class="container">
+      <span class="badge">Precision LCD Engine &bull; Educational Math Only (US &amp; India Compliant)</span>
+      <h1>Mathematical &amp; Financial Calculator Suite</h1>
+      <p>Separate US ($) and India (&#8377;) mathematical calculators using user-entered hypothetical assumptions — strictly educational, non-advisory, and 100% client-side.</p>
+    </div>
+  </section>
+
+  <main class="section no-print">
+    <div class="container">
+      <!-- US MARKET CALCULATOR CONSOLE -->
+      <div class="section-head">
+        <h2>US Market Calculators (USD $)</h2>
+        <p>Mortgage Payoff, 401(k) Compounding, Refinance Break-Even, Roth vs Pre-Tax Math, and Digital SAT Score Estimator.</p>
+      </div>
+
+      <div>
+        <div class="tabs" role="tablist">
+          <button class="tab-btn active" data-tab="us-mortgage-tab">US Mortgage Payoff ($)</button>
+          <button class="tab-btn" data-tab="us-401k-tab">401(k) Compound ($)</button>
+          <button class="tab-btn" data-tab="us-refi-tab">Refinance Break-Even ($)</button>
+          <button class="tab-btn" data-tab="us-roth-tab">Roth vs Pre-Tax Math ($)</button>
+          <button class="tab-btn" data-tab="us-sat-tab">Digital SAT Estimator</button>
+        </div>
+
+        <div id="us-mortgage-tab" class="tab-panel active calc-chassis">
+          <div class="card-top">
+            <div><h4>US Mortgage &amp; Extra-Payment Calculator</h4><p class="muted">Amortization math in USD ($)</p></div>
+            <button type="button" class="btn btn-sm btn-outline copy-summary-btn" data-source="us-mortgage">Copy Summary</button>
+          </div>
+          <div class="grid-2">
+            <form id="us-mortgage-form" class="form-stack">
+              <label>Loan Amount ($ USD) <input type="number" id="us-loan-amount" value="350000" min="10000" step="1000" required /></label>
+              <label>Annual Interest Rate (%) <input type="number" id="us-interest-rate" value="6.5" min="0.1" max="25" step="0.05" required /></label>
+              <label>Term (Years)
+                <select id="us-loan-term"><option value="30" selected>30 Years</option><option value="20">20 Years</option><option value="15">15 Years</option></select>
+              </label>
+              <label>Extra Monthly Principal ($ USD) <input type="number" id="us-extra-payment" value="250" min="0" step="25" required /></label>
+              <button type="submit" class="btn btn-primary">Compute Payoff</button>
+            </form>
+            <div>
+              <div class="calc-lcd">
+                <div class="calc-lcd-title">US MORTGAGE LCD READOUT (USD)</div>
+                <div class="stat-row"><span>Monthly P&amp;I:</span><strong id="us-res-monthly">$0</strong></div>
+                <div class="stat-row"><span>Std Total Interest:</span><strong id="us-res-std-interest">$0</strong></div>
+                <div class="stat-row highlight"><span>Interest Saved:</span><strong id="us-res-saved">$0</strong></div>
+                <div class="stat-row highlight"><span>Time Shaved:</span><strong id="us-res-time-saved">0 yrs 0 mos</strong></div>
+              </div>
+              <p class="calc-disclaimer">Educational amortization math only. Not a mortgage offer, APR quote, or commitment to lend under US Truth in Lending (TILA).</p>
+            </div>
+          </div>
+        </div>
+
+        <div id="us-401k-tab" class="tab-panel calc-chassis">
+          <div class="card-top">
+            <div><h4>401(k) &amp; Investment Compound Calculator</h4><p class="muted">Hypothetical long-term USD compounding</p></div>
+            <button type="button" class="btn btn-sm btn-outline copy-summary-btn" data-source="us-compound">Copy Summary</button>
+          </div>
+          <div class="grid-2">
+            <form id="us-compound-form" class="form-stack">
+              <label>Initial Balance ($ USD) <input type="number" id="us-comp-initial" value="15000" min="0" step="500" required /></label>
+              <label>Monthly Contribution ($ USD) <input type="number" id="us-comp-monthly" value="500" min="0" step="50" required /></label>
+              <label>Assumed Annual Rate (%) <input type="number" id="us-comp-rate" value="8.0" min="0" max="35" step="0.25" required /></label>
+              <label>Horizon (Years) <input type="number" id="us-comp-years" value="20" min="1" max="50" required /></label>
+              <button type="submit" class="btn btn-primary">Compute Growth</button>
+            </form>
+            <div>
+              <div class="calc-lcd">
+                <div class="calc-lcd-title">US 401(K) HYPOTHETICAL LCD</div>
+                <div class="stat-row highlight"><span>Projected Balance:</span><strong id="us-res-comp-total">$0</strong></div>
+                <div class="stat-row"><span>Total Principal:</span><strong id="us-res-comp-principal">$0</strong></div>
+                <div class="stat-row highlight"><span>Compound Gains:</span><strong id="us-res-comp-interest">$0</strong></div>
+                <div class="stat-row"><span>Multiple:</span><strong id="us-res-comp-multiple">1.0x</strong></div>
+              </div>
+              <p class="calc-disclaimer">Hypothetical compound math based strictly on your assumed rate. Not SEC/FINRA investment advice; market returns are not guaranteed.</p>
+            </div>
+          </div>
+        </div>
+
+        <div id="us-refi-tab" class="tab-panel calc-chassis">
+          <div class="card-top">
+            <div><h4>US Loan Refinance Break-Even Calculator</h4><p class="muted">Compare current loan vs new rate and closing costs</p></div>
+            <button type="button" class="btn btn-sm btn-outline copy-summary-btn" data-source="us-refi">Copy Summary</button>
+          </div>
+          <div class="grid-2">
+            <form id="us-refi-form" class="form-stack">
+              <label>Remaining Principal ($ USD) <input type="number" id="refi-bal" value="280000" min="5000" step="1000" required /></label>
+              <label>Current Rate (%) <input type="number" id="refi-old-rate" value="7.25" min="0.5" max="25" step="0.05" required /></label>
+              <label>New Assumed Rate (%) <input type="number" id="refi-new-rate" value="6.0" min="0.5" max="25" step="0.05" required /></label>
+              <label>Remaining / New Term (Years) <input type="number" id="refi-years" value="25" min="1" max="30" required /></label>
+              <label>Estimated Closing Costs ($ USD) <input type="number" id="refi-costs" value="4200" min="0" step="100" required /></label>
+              <button type="submit" class="btn btn-primary">Compute Break-Even</button>
+            </form>
+            <div>
+              <div class="calc-lcd">
+                <div class="calc-lcd-title">REFINANCE BREAK-EVEN LCD</div>
+                <div class="stat-row"><span>Current vs New P&amp;I:</span><strong id="res-refi-pmt">$0 &rarr; $0</strong></div>
+                <div class="stat-row highlight"><span>Monthly P&amp;I Savings:</span><strong id="res-refi-monthly-save">$0/mo</strong></div>
+                <div class="stat-row highlight"><span>Break-Even Point:</span><strong id="res-refi-breakeven">0 months</strong></div>
+                <div class="stat-row"><span>Net Lifetime Savings:</span><strong id="res-refi-net">$0</strong></div>
+              </div>
+              <p class="calc-disclaimer">Purely mathematical comparison. Excludes taxes, escrow, and lender-specific fees. Not a loan solicitation or TILA disclosure.</p>
+            </div>
+          </div>
+        </div>
+
+        <div id="us-roth-tab" class="tab-panel calc-chassis">
+          <div class="card-top">
+            <div><h4>Roth vs Traditional Pre-Tax Math Comparator</h4><p class="muted">Compare post-tax future value using your marginal tax assumptions</p></div>
+            <button type="button" class="btn btn-sm btn-outline copy-summary-btn" data-source="us-roth">Copy Summary</button>
+          </div>
+          <div class="grid-2">
+            <form id="us-roth-form" class="form-stack">
+              <label>Annual Pre-Tax Budget ($ USD) <input type="number" id="roth-amt" value="7000" min="500" step="500" required /></label>
+              <label>Current Marginal Tax Rate (%) <input type="number" id="roth-tax-now" value="22" min="0" max="50" step="1" required /></label>
+              <label>Retirement Tax Rate (%) <input type="number" id="roth-tax-ret" value="15" min="0" max="50" step="1" required /></label>
+              <label>Assumed Annual Return (%) <input type="number" id="roth-rate" value="7.5" min="0" max="25" step="0.25" required /></label>
+              <label>Years Until Withdrawal <input type="number" id="roth-years" value="25" min="1" max="50" required /></label>
+              <button type="submit" class="btn btn-primary">Compare After-Tax Math</button>
+            </form>
+            <div>
+              <div class="calc-lcd">
+                <div class="calc-lcd-title">ROTH VS PRE-TAX LCD</div>
+                <div class="stat-row"><span>Pre-Tax Net After Withdraw Tax:</span><strong id="res-roth-trad">$0</strong></div>
+                <div class="stat-row"><span>Roth After-Tax Contribution Growth:</span><strong id="res-roth-val">$0</strong></div>
+                <div class="stat-row highlight"><span>Mathematical Advantage:</span><strong id="res-roth-diff">$0</strong></div>
+              </div>
+              <p class="calc-disclaimer">Illustrative formula comparison only (ignores IRS income phase-outs, state taxes, and early withdrawal rules). Not IRS or fiduciary tax advice.</p>
+            </div>
+          </div>
+        </div>
+
+        <div id="us-sat-tab" class="tab-panel calc-chassis">
+          <div class="card-top">
+            <div><h4>Digital SAT Math Score Estimator (200&ndash;800)</h4><p class="muted">Adaptive Module 1 &amp; Module 2 calibration</p></div>
+            <button type="button" class="btn btn-sm btn-outline copy-summary-btn" data-source="us-sat">Copy Summary</button>
+          </div>
+          <div class="grid-2">
+            <form id="us-sat-form" class="form-stack">
+              <label>Module 1 Correct (/ 22) <input type="number" id="us-sat-m1" value="18" min="0" max="22" required /></label>
+              <label>Module 2 Routing
+                <select id="us-sat-routing"><option value="hard" selected>Harder Module 2 (14+ in M1)</option><option value="standard">Easier Module 2</option></select>
+              </label>
+              <label>Module 2 Correct (/ 22) <input type="number" id="us-sat-m2" value="17" min="0" max="22" required /></label>
+              <button type="submit" class="btn btn-primary">Estimate SAT Score</button>
+            </form>
+            <div>
+              <div class="calc-lcd">
+                <div class="calc-lcd-title">DIGITAL SAT SCORE LCD</div>
+                <div class="stat-row highlight"><span>Scaled SAT Math:</span><strong id="us-res-sat-score">690 / 800</strong></div>
+                <div class="stat-row"><span>Raw Accuracy:</span><strong id="us-res-sat-acc">35 / 44 (80%)</strong></div>
+                <div class="stat-row"><span>Tier:</span><strong id="us-res-sat-tier">Competitive (Top 10%)</strong></div>
+              </div>
+              <p class="calc-disclaimer">Independent practice estimator; official equating curves vary by test administration. Not affiliated with College Board.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- INDIA MARKET CALCULATOR CONSOLE -->
+      <div class="section-head" style="margin-top: 58px;">
+        <h2>India Market Calculators (INR &#8377;)</h2>
+        <p>Board % Planner, Home Loan EMI Saver, SIP Wealth, PPF Maturity, and Systematic Withdrawal Plan (SWP) Math.</p>
+      </div>
+
+      <div>
+        <div class="tabs" role="tablist">
+          <button class="tab-btn active" data-tab="in-board-tab">Board % Planner</button>
+          <button class="tab-btn" data-tab="in-emi-tab">Home Loan EMI (&#8377;)</button>
+          <button class="tab-btn" data-tab="in-sip-tab">SIP Wealth (&#8377;)</button>
+          <button class="tab-btn" data-tab="in-ppf-tab">PPF Maturity (&#8377;)</button>
+          <button class="tab-btn" data-tab="in-swp-tab">SWP Cash-Flow (&#8377;)</button>
+        </div>
+
+        <div id="in-board-tab" class="tab-panel active calc-chassis">
+          <div class="card-top">
+            <div><h4>Class 10 / 12 Board Percentage &amp; Target Planner</h4><p class="muted">Plan 5th-subject marks required for your target percentage</p></div>
+            <button type="button" class="btn btn-sm btn-outline copy-summary-btn" data-source="in-board">Copy Summary</button>
+          </div>
+          <div class="grid-2">
+            <form id="in-board-form" class="form-stack">
+              <label>Mathematics (/ 100) <input type="number" id="bm-math" value="88" min="0" max="100" required /></label>
+              <label>Subject 2 (/ 100) <input type="number" id="bm-s2" value="84" min="0" max="100" required /></label>
+              <label>Subject 3 (/ 100) <input type="number" id="bm-s3" value="82" min="0" max="100" required /></label>
+              <label>Subject 4 (/ 100) <input type="number" id="bm-s4" value="86" min="0" max="100" required /></label>
+              <label>Target Overall (%) <input type="number" id="bm-target" value="90" min="33" max="100" required /></label>
+              <button type="submit" class="btn btn-india">Calculate Board Target</button>
+            </form>
+            <div>
+              <div class="calc-lcd">
+                <div class="calc-lcd-title">BOARD PERCENTAGE PLANNER LCD</div>
+                <div class="stat-row"><span>4-Subject Total:</span><strong id="res-bm-4sum">340 / 400</strong></div>
+                <div class="stat-row"><span>4-Subject Avg:</span><strong id="res-bm-avg">85.0%</strong></div>
+                <div class="stat-row highlight"><span>5th Subject Needed:</span><strong id="res-bm-needed">110</strong></div>
+                <div class="stat-row"><span>Max Achievable %:</span><strong id="res-bm-max">88.0%</strong></div>
+              </div>
+              <p class="calc-disclaimer">Arithmetic study planner only. Subject weightage and passing criteria follow official CBSE/CISCE/State Board circulars.</p>
+            </div>
+          </div>
+        </div>
+
+        <div id="in-emi-tab" class="tab-panel calc-chassis">
+          <div class="card-top">
+            <div><h4>Indian Home Loan EMI &amp; Prepayment Saver (&#8377;)</h4><p class="muted">Amortization &amp; tenure reduction in INR</p></div>
+            <button type="button" class="btn btn-sm btn-outline copy-summary-btn" data-source="in-emi">Copy Summary</button>
+          </div>
+          <div class="grid-2">
+            <form id="in-emi-form" class="form-stack">
+              <label>Loan Amount (&#8377; INR) <input type="number" id="in-loan-amount" value="2500000" min="10000" step="10000" required /></label>
+              <label>Interest Rate (% p.a.) <input type="number" id="in-interest-rate" value="8.5" min="1" max="25" step="0.05" required /></label>
+              <label>Tenure (Years)
+                <select id="in-loan-term"><option value="20" selected>20 Years</option><option value="15">15 Years</option><option value="10">10 Years</option></select>
+              </label>
+              <label>Extra Monthly Payment (&#8377; INR) <input type="number" id="in-extra-payment" value="5000" min="0" step="500" required /></label>
+              <button type="submit" class="btn btn-india">Compute EMI Savings</button>
+            </form>
+            <div>
+              <div class="calc-lcd">
+                <div class="calc-lcd-title">HOME LOAN EMI LCD (INR)</div>
+                <div class="stat-row"><span>Standard EMI:</span><strong id="in-res-monthly">&#8377;0</strong></div>
+                <div class="stat-row"><span>Std Total Interest:</span><strong id="in-res-std-interest">&#8377;0</strong></div>
+                <div class="stat-row highlight"><span>Interest Saved:</span><strong id="in-res-saved">&#8377;0</strong></div>
+                <div class="stat-row highlight"><span>Tenure Reduced:</span><strong id="in-res-time-saved">0 yrs 0 mos</strong></div>
+              </div>
+              <p class="calc-disclaimer">Illustrative EMI math only. Actual bank schedules depend on repo-linked rate resets and prepayment terms.</p>
+            </div>
+          </div>
+        </div>
+
+        <div id="in-sip-tab" class="tab-panel calc-chassis">
+          <div class="card-top">
+            <div><h4>SIP &amp; Compound Wealth Math (&#8377;)</h4><p class="muted">Hypothetical monthly compounding math in INR</p></div>
+            <button type="button" class="btn btn-sm btn-outline copy-summary-btn" data-source="in-sip">Copy Summary</button>
+          </div>
+          <div class="grid-2">
+            <form id="in-sip-form" class="form-stack">
+              <label>Initial Lumpsum (&#8377; INR) <input type="number" id="in-comp-initial" value="50000" min="0" step="1000" required /></label>
+              <label>Monthly SIP (&#8377; INR) <input type="number" id="in-comp-monthly" value="5000" min="0" step="500" required /></label>
+              <label>Assumed Annual Rate (% p.a.) <input type="number" id="in-comp-rate" value="12.0" min="0" max="35" step="0.25" required /></label>
+              <label>Duration (Years) <input type="number" id="in-comp-years" value="10" min="1" max="45" required /></label>
+              <button type="submit" class="btn btn-india">Compute SIP Math</button>
+            </form>
+            <div>
+              <div class="calc-lcd">
+                <div class="calc-lcd-title">SIP COMPOUND MATH LCD (INR)</div>
+                <div class="stat-row highlight"><span>Hypothetical Value:</span><strong id="in-res-comp-total">&#8377;0</strong></div>
+                <div class="stat-row"><span>Total Contributed:</span><strong id="in-res-comp-principal">&#8377;0</strong></div>
+                <div class="stat-row highlight"><span>Estimated Gains:</span><strong id="in-res-comp-interest">&#8377;0</strong></div>
+                <div class="stat-row"><span>Wealth Multiple:</span><strong id="in-res-comp-multiple">1.0x</strong></div>
+              </div>
+              <p class="calc-disclaimer">Educational math illustration only using user-assumed rates. Not SEBI-registered investment advice; mutual fund investments are subject to market risks.</p>
+            </div>
+          </div>
+        </div>
+
+        <div id="in-ppf-tab" class="tab-panel calc-chassis">
+          <div class="card-top">
+            <div><h4>PPF Maturity Math Calculator (&#8377;)</h4><p class="muted">Annual compounding model with user-editable interest rate</p></div>
+            <button type="button" class="btn btn-sm btn-outline copy-summary-btn" data-source="in-ppf">Copy Summary</button>
+          </div>
+          <div class="grid-2">
+            <form id="in-ppf-form" class="form-stack">
+              <label>Annual Deposit (&#8377; 500 &ndash; &#8377; 1,50,000) <input type="number" id="ppf-deposit" value="100000" min="500" max="150000" step="500" required /></label>
+              <label>Assumed Annual Rate (%) <input type="number" id="ppf-rate" value="7.1" min="1" max="15" step="0.1" required /></label>
+              <label>Duration (Years)
+                <select id="ppf-years"><option value="15" selected>15 Years (Base)</option><option value="20">20 Years (1st Block Extension)</option><option value="25">25 Years (2nd Block Extension)</option></select>
+              </label>
+              <button type="submit" class="btn btn-india">Compute PPF Math</button>
+            </form>
+            <div>
+              <div class="calc-lcd">
+                <div class="calc-lcd-title">PPF MATURITY LCD (INR)</div>
+                <div class="stat-row highlight"><span>Projected Maturity:</span><strong id="res-ppf-maturity">&#8377;0</strong></div>
+                <div class="stat-row"><span>Total Deposited:</span><strong id="res-ppf-invested">&#8377;0</strong></div>
+                <div class="stat-row highlight"><span>Total Interest Earned:</span><strong id="res-ppf-interest">&#8377;0</strong></div>
+              </div>
+              <p class="calc-disclaimer">Assumes deposit before the 5th of April each FY. PPF rates are notified quarterly by the Ministry of Finance; check official rates before investing.</p>
+            </div>
+          </div>
+        </div>
+
+        <div id="in-swp-tab" class="tab-panel calc-chassis">
+          <div class="card-top">
+            <div><h4>SWP Cash-Flow &amp; Depletion Math (&#8377;)</h4><p class="muted">Simulate monthly withdrawals against a hypothetical portfolio return</p></div>
+            <button type="button" class="btn btn-sm btn-outline copy-summary-btn" data-source="in-swp">Copy Summary</button>
+          </div>
+          <div class="grid-2">
+            <form id="in-swp-form" class="form-stack">
+              <label>Initial Corpus (&#8377; INR) <input type="number" id="swp-corpus" value="2000000" min="10000" step="10000" required /></label>
+              <label>Monthly Withdrawal (&#8377; INR) <input type="number" id="swp-withdraw" value="18000" min="500" step="500" required /></label>
+              <label>Assumed Annual Return (%) <input type="number" id="swp-rate" value="8.0" min="0" max="25" step="0.25" required /></label>
+              <label>Withdrawal Horizon (Years) <input type="number" id="swp-years" value="15" min="1" max="40" required /></label>
+              <button type="submit" class="btn btn-india">Simulate SWP Math</button>
+            </form>
+            <div>
+              <div class="calc-lcd">
+                <div class="calc-lcd-title">SWP CASH-FLOW LCD (INR)</div>
+                <div class="stat-row"><span>Total Withdrawn:</span><strong id="res-swp-withdrawn">&#8377;0</strong></div>
+                <div class="stat-row highlight"><span>Final Remaining Balance:</span><strong id="res-swp-final">&#8377;0</strong></div>
+                <div class="stat-row"><span>Duration Funded:</span><strong id="res-swp-status">15 yrs 0 mos</strong></div>
+              </div>
+              <p class="calc-disclaimer">Strictly mathematical simulation using constant assumed returns (sequence-of-returns risk not modeled). Not SEBI-registered investment or retirement advice.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer no-print">
+    <div class="container footer-grid">
+      <div><a href="index.html" class="brand brand-light"><img src="assets/logo.svg" alt="" class="brand-logo" />Apex<span>Math</span></a><p class="footer-note">Educational US &amp; India mathematical calculators — zero advisory solicitation.</p></div>
+      <div><h4>Pages</h4><ul class="footer-links"><li><a href="index.html">Home</a></li><li><a href="us-prep.html">US SAT &amp; AP ($)</a></li><li><a href="india-boards.html">India Boards (&#8377;)</a></li><li><a href="graph-studio.html">Graph Studio</a></li><li><a href="store.html">Store</a></li></ul></div>
+      <div><h4>Support</h4><ul class="footer-links"><li><a href="coaching.html">About &amp; Coaching</a></li><li><button type="button" class="link-btn policy-btn" data-policy="grievance">Contact &amp; Grievance Officer</button></li></ul></div>
+      <div><h4>Legal &amp; Compliance</h4><ul class="footer-links"><li><button type="button" class="link-btn policy-btn" data-policy="privacy">Privacy Policy (DPDP / COPPA)</button></li><li><button type="button" class="link-btn policy-btn" data-policy="terms">Terms &amp; IP Non-Affiliation</button></li><li><button type="button" class="link-btn policy-btn" data-policy="disclaimer">SEBI / SEC Non-Advisory Disclaimer</button></li><li><button type="button" class="link-btn policy-btn" data-policy="refund">Digital Delivery &amp; Refunds</button></li></ul></div>
+    </div>
+    <div class="container footer-bottom"><p>&copy; 2026 ApexMath. Independent educational software. Not affiliated with CBSE, CISCE, State Boards, or College Board.</p></div>
+  </footer>
+
+  <nav class="mobile-bottom-nav no-print" aria-label="Mobile quick navigation">
+    <a href="index.html"><span>&#8962;</span><span>Home</span></a>
+    <a href="us-prep.html"><span>$</span><span>US Prep</span></a>
+    <a href="india-boards.html"><span>&#8377;</span><span>Boards</span></a>
+    <a href="calculators.html" class="active-page"><span>&#177;</span><span>Calc</span></a>
+    <a href="store.html"><span>&#9733;</span><span>Store</span></a>
+  </nav>
+
+  <aside id="cart-drawer" class="drawer hidden no-print"><div class="drawer-backdrop" id="cart-backdrop"></div><div class="drawer-panel"><div class="drawer-head"><h3>Your Digital Cart</h3><button type="button" class="modal-close" id="close-cart-btn">&times;</button></div><div id="cart-items" class="cart-items"></div><div class="drawer-foot"><div class="stat-row"><span>Order Total:</span><strong id="cart-total">&#8377;0 / $0</strong></div><button type="button" class="btn btn-primary full-width" id="proceed-checkout-btn">Proceed to Instant Checkout</button></div></div></aside>
+  <div id="app-modal" class="modal hidden no-print"><div class="modal-backdrop" id="modal-backdrop"></div><div class="modal-dialog card"><div class="modal-head"><h3 id="modal-title">Details</h3><button type="button" class="modal-close" id="modal-close">&times;</button></div><div id="modal-body"></div></div></div>
+  <div id="toast" class="toast hidden no-print"></div>
+
+  <script src="topics.js?v=18"></script>
+  <script src="app.js?v=20"></script>
+</body>
+</html>

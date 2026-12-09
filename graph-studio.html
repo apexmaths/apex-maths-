@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Interactive Function, Geometry &amp; Graph Studio — ApexMath</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
+  <link rel="stylesheet" href="styles.css?v=20" />
+</head>
+<body>
+  <header class="site-header no-print">
+    <div class="container nav-row">
+      <a href="index.html" class="brand"><img src="assets/logo.svg" alt="" class="brand-logo" />Apex<span>Math</span></a>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">&#9776;</button>
+      <nav class="nav-links" id="nav-links">
+        <a href="index.html">Home</a>
+        <a href="us-prep.html">US SAT &amp; AP ($)</a>
+        <a href="india-boards.html">India Boards (&#8377;)</a>
+        <a href="calculators.html">Calculators</a>
+        <a href="graph-studio.html" class="active-page">Graph Studio</a>
+        <a href="store.html">Store</a>
+        <a href="coaching.html">About &amp; Coaching</a>
+        <button type="button" class="theme-toggle-btn" id="theme-toggle-btn" aria-label="Switch color theme">&#9790; Dark</button>
+        <button type="button" class="cart-nav-btn" id="open-cart-btn">Cart <span class="cart-badge" id="cart-count">0</span></button>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-hero no-print">
+    <div class="container">
+      <span class="badge">6 Interactive Mathematical Illustrations &amp; Calculators</span>
+      <h1>Geometry, Conics &amp; Function Graph Studio</h1>
+      <p>Explore Circles &amp; Sectors, Right-Triangle Trigonometry, Ellipses, Linear Perpendiculars, Quadratics, and Sine Waves with live formula readouts.</p>
+    </div>
+  </section>
+
+  <main class="section no-print">
+    <div class="container">
+      <div class="section-head-row">
+        <div>
+          <h2>Visual Math &amp; Geometry Lab</h2>
+          <p>Select a mathematical illustration mode or drag sliders to calculate live properties.</p>
+        </div>
+        <select id="graph-mode" aria-label="Select graph illustration mode">
+          <option value="circle" selected>Geometry: Circle, Chord, Tangent &amp; Sector</option>
+          <option value="lines-angles">Geometry: Lines &amp; Angles (Parallel + Transversal)</option>
+          <option value="triangle-general">Geometry: General Triangle (Angles, Sides &amp; Centroid)</option>
+          <option value="triangle-trig">Trigonometry: Right Triangle (sin, cos, tan)</option>
+          <option value="quadrilateral">Geometry: Quadrilaterals (Parallelogram / Trapezoid)</option>
+          <option value="polygon">Geometry: Regular Polygon &amp; Circumcircle</option>
+          <option value="ellipse">Conic: Ellipse, Foci &amp; Eccentricity</option>
+          <option value="hyperbola">Conic: Hyperbola &amp; Asymptotes</option>
+          <option value="quadratic">Conic / Parabola: y = ax&sup2; + bx + c</option>
+          <option value="sine">Trigonometric Wave: y = a sin(bx) + c</option>
+        </select>
+      </div>
+
+      <div class="card grid-2">
+        <div class="form-stack">
+          <h3 id="graph-eq-title">Circle: <em>(x &minus; h)&sup2; + (y &minus; k)&sup2; = r&sup2;</em></h3>
+          <p class="muted" id="graph-eq-desc">Adjust center, radius, and sector angle to inspect tangent lines, arc length, and sector area.</p>
+
+          <label id="wrap-slider-a">
+            <span><span id="lbl-slider-a">Center h</span> = <span id="val-a">0</span></span>
+            <input type="range" id="slider-a" min="-4" max="4" step="0.5" value="0" />
+          </label>
+          <label id="wrap-slider-b">
+            <span><span id="lbl-slider-b">Center k</span> = <span id="val-b">0</span></span>
+            <input type="range" id="slider-b" min="-4" max="4" step="0.5" value="0" />
+          </label>
+          <label id="wrap-slider-c">
+            <span><span id="lbl-slider-c">Radius r</span> = <span id="val-c">4</span></span>
+            <input type="range" id="slider-c" min="1" max="5.5" step="0.5" value="4" />
+          </label>
+          <label id="wrap-slider-d">
+            <span><span id="lbl-slider-d">Sector Angle &theta;</span> = <span id="val-d">90</span>&deg;</span>
+            <input type="range" id="slider-d" min="15" max="360" step="15" value="90" />
+          </label>
+
+          <div class="studio-actions">
+            <button type="button" id="btn-sim-play" class="btn btn-primary btn-sm">&#9654; Play Simulation</button>
+          </div>
+          <div class="result-box">
+            <div class="stat-row"><span id="vis-lbl-1">Equation:</span><strong id="vis-val-1">x&sup2; + y&sup2; = 16</strong></div>
+            <div class="stat-row"><span id="vis-lbl-2">Area / Circumference:</span><strong id="vis-val-2">50.27 / 25.13</strong></div>
+            <div class="stat-row"><span id="vis-lbl-3">Sector Area / Arc:</span><strong id="vis-val-3">12.57 / 6.28</strong></div>
+            <div class="stat-row" id="vis-row-4"><span id="vis-lbl-4">Chord Length:</span><strong id="vis-val-4">5.66</strong></div>
+            <div class="stat-row" id="vis-row-5"><span id="vis-lbl-5">Tangent at (h+r, k):</span><strong id="vis-val-5">x = 4.0</strong></div>
+          </div>
+        </div>
+
+        <div class="canvas-wrap">
+          <canvas id="math-canvas" width="520" height="400"></canvas>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer no-print">
+    <div class="container footer-grid">
+      <div><a href="index.html" class="brand brand-light"><img src="assets/logo.svg" alt="" class="brand-logo" />Apex<span>Math</span></a><p class="footer-note">Interactive Cartesian graphing, geometry &amp; mathematical visualization.</p></div>
+      <div><h4>Pages</h4><ul class="footer-links"><li><a href="index.html">Home</a></li><li><a href="us-prep.html">US SAT &amp; AP ($)</a></li><li><a href="india-boards.html">India Boards (&#8377;)</a></li><li><a href="calculators.html">Calculators</a></li><li><a href="store.html">Store</a></li></ul></div>
+      <div><h4>Support</h4><ul class="footer-links"><li><a href="coaching.html">About &amp; Coaching</a></li><li><button type="button" class="link-btn policy-btn" data-policy="grievance">Contact &amp; Grievance Officer</button></li></ul></div>
+      <div><h4>Legal &amp; Compliance</h4><ul class="footer-links"><li><button type="button" class="link-btn policy-btn" data-policy="privacy">Privacy Policy (DPDP / COPPA)</button></li><li><button type="button" class="link-btn policy-btn" data-policy="terms">Terms &amp; IP Non-Affiliation</button></li><li><button type="button" class="link-btn policy-btn" data-policy="disclaimer">Financial &amp; Exam Disclaimer</button></li><li><button type="button" class="link-btn policy-btn" data-policy="refund">Digital Delivery &amp; Refunds</button></li></ul></div>
+    </div>
+    <div class="container footer-bottom"><p>&copy; 2026 ApexMath. Independent educational software. Not affiliated with CBSE, CISCE, State Boards, or College Board.</p></div>
+  </footer>
+
+  <nav class="mobile-bottom-nav no-print" aria-label="Mobile quick navigation">
+    <a href="index.html"><span>&#8962;</span><span>Home</span></a>
+    <a href="us-prep.html"><span>$</span><span>US Prep</span></a>
+    <a href="india-boards.html"><span>&#8377;</span><span>Boards</span></a>
+    <a href="calculators.html"><span>&#177;</span><span>Calc</span></a>
+    <a href="store.html"><span>&#9733;</span><span>Store</span></a>
+  </nav>
+
+  <aside id="cart-drawer" class="drawer hidden no-print"><div class="drawer-backdrop" id="cart-backdrop"></div><div class="drawer-panel"><div class="drawer-head"><h3>Your Digital Cart</h3><button type="button" class="modal-close" id="close-cart-btn">&times;</button></div><div id="cart-items" class="cart-items"></div><div class="drawer-foot"><div class="stat-row"><span>Order Total:</span><strong id="cart-total">&#8377;0 / $0</strong></div><button type="button" class="btn btn-primary full-width" id="proceed-checkout-btn">Proceed to Instant Checkout</button></div></div></aside>
+  <div id="app-modal" class="modal hidden no-print"><div class="modal-backdrop" id="modal-backdrop"></div><div class="modal-dialog card"><div class="modal-head"><h3 id="modal-title">Details</h3><button type="button" class="modal-close" id="modal-close">&times;</button></div><div id="modal-body"></div></div></div>
+  <div id="toast" class="toast hidden no-print"></div>
+
+  <script src="topics.js?v=18"></script>
+  <script src="app.js?v=20"></script>
+</body>
+</html>

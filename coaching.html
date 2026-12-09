@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>1-on-1 Coaching, Free Formula Pack &amp; FAQ — ApexMath</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
+  <link rel="stylesheet" href="styles.css?v=20" />
+</head>
+<body>
+  <header class="site-header no-print">
+    <div class="container nav-row">
+      <a href="index.html" class="brand"><img src="assets/logo.svg" alt="" class="brand-logo" />Apex<span>Math</span></a>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">&#9776;</button>
+      <nav class="nav-links" id="nav-links">
+        <a href="index.html">Home</a>
+        <a href="us-prep.html">US SAT &amp; AP ($)</a>
+        <a href="india-boards.html">India Boards (&#8377;)</a>
+        <a href="calculators.html">Calculators</a>
+        <a href="graph-studio.html">Graph Studio</a>
+        <a href="store.html">Store</a>
+        <a href="coaching.html" class="active-page">About &amp; Coaching</a>
+        <button type="button" class="theme-toggle-btn" id="theme-toggle-btn" aria-label="Switch color theme">&#9790; Dark</button>
+        <button type="button" class="cart-nav-btn" id="open-cart-btn">Cart <span class="cart-badge" id="cart-count">0</span></button>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-hero no-print">
+    <div class="container">
+      <span class="badge">Educator Profile, Coaching &amp; Compliance</span>
+      <h1>About the Founder, 1-on-1 Coaching &amp; FAQ</h1>
+      <p>Built by an experienced mathematics educator to make rigorous board prep and quantitative problem-solving accessible.</p>
+    </div>
+  </section>
+
+  <main>
+    <!-- Verified About Founder Section -->
+    <section id="about" class="section section-alt no-print">
+      <div class="container">
+        <div class="card founder-card">
+          <img src="assets/founder.jpg" alt="Himanshu — Founder of ApexMath" class="founder-photo" />
+          <div>
+            <span class="badge badge-dark">Founder &amp; Lead Mathematics Educator</span>
+            <h2 style="margin: 6px 0 6px;">Himanshu</h2>
+            <div class="cred-pills">
+              <span class="cred-pill">Subject Matter Expert (Advanced Math) &mdash; Chegg India</span>
+              <span class="cred-pill">5+ Years Tutoring Experience</span>
+              <span class="cred-pill">University of Delhi Graduate (2020)</span>
+              <span class="cred-pill">MATLAB &amp; Mathematica</span>
+            </div>
+            <p class="muted" style="margin: 0 0 12px;">
+              Combining five years of mathematics tutoring and advanced doubt-solving experience as a Subject Matter Expert at Chegg India, Himanshu created ApexMath to bridge conceptual clarity with exam-rigor practice across Indian CBSE/ICSE/State Boards and international quantitative assessments.
+            </p>
+            <p style="margin: 0; font-size: 0.92rem;">
+              <strong>Direct Contact:</strong> <a href="mailto:himanshuarya105@gmail.com">himanshuarya105@gmail.com</a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="consulting" class="section no-print">
+      <div class="container grid-2">
+        <div class="card">
+          <span class="badge badge-dark">1-on-1 Coaching &amp; Custom Models</span>
+          <h2>Book Coaching or Custom Modeling</h2>
+          <p class="muted">Individual support for CBSE/ICSE Boards, US SAT/AP Math, or custom Excel/Sheets business calculators.</p>
+          <form id="inquiry-form" class="form-stack">
+            <label>Full Name <input type="text" id="inq-name" placeholder="Your full name" required /></label>
+            <label>Email Address <input type="email" id="inq-email" placeholder="you@example.com" required /></label>
+            <label>Focus Track
+              <select id="inq-service">
+                <option value="india-board">India — Class 9&ndash;12 Board Coaching</option>
+                <option value="us-prep">US — Digital SAT / AP Math Coaching</option>
+                <option value="custom-model">Custom Business / Spreadsheet Model</option>
+              </select>
+            </label>
+            <label>Goal or Chapters <textarea id="inq-notes" rows="3" placeholder="Mention class/board or spreadsheet goal..." required></textarea></label>
+            <label class="checkbox-row"><input type="checkbox" required /><span>I confirm I am 18+ (or have parent/guardian permission) and accept the Privacy Policy.</span></label>
+            <button type="submit" class="btn btn-primary">Request Consultation</button>
+            <p id="inq-status" class="form-feedback hidden"></p>
+          </form>
+        </div>
+
+        <div id="newsletter" class="card newsletter-card">
+          <div>
+            <span class="badge badge-dark">Free Study Dispatch</span>
+            <h2>Get Our Free Formula Quick-Sheet Pack</h2>
+            <p class="muted">Weekly high-yield exam formulas, board-pattern shortcuts, and quantitative modeling tips.</p>
+            <ul class="check-list">
+              <li>US SAT / AP &amp; Finance Formula Reference</li>
+              <li>Class 9&ndash;12 Board Theorem Summary PDF</li>
+              <li>100% Privacy &mdash; Zero Spam</li>
+            </ul>
+          </div>
+          <form id="newsletter-form" class="form-stack">
+            <label>Email Address <input type="email" id="news-email" placeholder="you@example.com" required /></label>
+            <label class="checkbox-row"><input type="checkbox" required /><span>I confirm age 18+ or parent/guardian consent to receive educational emails.</span></label>
+            <button type="submit" class="btn btn-dark">Send Free Formula Pack</button>
+            <p id="news-status" class="form-feedback hidden"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="section section-alt no-print">
+      <div class="container">
+        <div class="section-head">
+          <h2>Methodology, Compliance &amp; FAQ (US &amp; India)</h2>
+          <p>Transparent academic scope, legal disclaimers, and client-side privacy guarantees.</p>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>Are the CBSE / ICSE / State Board and US SAT/AP questions copied from official papers?</summary>
+            <p>No. Every problem is originally generated algorithmically using syllabus-aligned mathematical templates. ApexMath is an independent educational platform and is not affiliated with or endorsed by CBSE, CISCE, State Boards, or College Board.</p>
+          </details>
+          <details class="faq-item">
+            <summary>How is privacy handled under India's DPDP Act 2023 and US COPPA/CCPA?</summary>
+            <p>All calculators, quizzes, and PDF exports execute 100% locally in your browser with zero server tracking. Forms require explicit 18+ or parent/guardian consent before submission.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Are the financial calculators and spreadsheet models licensed investment advice?</summary>
+            <p>No. Mortgage, 401(k), SIP, and ROAS tools are strictly educational planning aids and do not constitute regulated financial, tax, or legal advice under US or Indian law.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer no-print">
+    <div class="container footer-grid">
+      <div><a href="index.html" class="brand brand-light"><img src="assets/logo.svg" alt="" class="brand-logo" />Apex<span>Math</span></a><p class="footer-note">About Himanshu, 1-on-1 coaching, free formula packs, and legal transparency.</p></div>
+      <div><h4>Pages</h4><ul class="footer-links"><li><a href="index.html">Home</a></li><li><a href="us-prep.html">US SAT &amp; AP ($)</a></li><li><a href="india-boards.html">India Boards (&#8377;)</a></li><li><a href="calculators.html">Calculators</a></li><li><a href="graph-studio.html">Graph Studio</a></li><li><a href="store.html">Store</a></li></ul></div>
+      <div><h4>Support</h4><ul class="footer-links"><li><a href="#about">About Himanshu</a></li><li><button type="button" class="link-btn policy-btn" data-policy="grievance">Contact &amp; Grievance Officer</button></li></ul></div>
+      <div><h4>Legal &amp; Compliance</h4><ul class="footer-links"><li><button type="button" class="link-btn policy-btn" data-policy="privacy">Privacy Policy (DPDP / COPPA)</button></li><li><button type="button" class="link-btn policy-btn" data-policy="terms">Terms &amp; IP Non-Affiliation</button></li><li><button type="button" class="link-btn policy-btn" data-policy="disclaimer">Financial &amp; Exam Disclaimer</button></li><li><button type="button" class="link-btn policy-btn" data-policy="refund">Digital Delivery &amp; Refunds</button></li></ul></div>
+    </div>
+    <div class="container footer-bottom"><p>&copy; 2026 ApexMath. Independent educational software. Not affiliated with CBSE, CISCE, State Boards, or College Board.</p></div>
+  </footer>
+
+  <nav class="mobile-bottom-nav no-print" aria-label="Mobile quick navigation">
+    <a href="index.html"><span>&#8962;</span><span>Home</span></a>
+    <a href="us-prep.html"><span>$</span><span>US Prep</span></a>
+    <a href="india-boards.html"><span>&#8377;</span><span>Boards</span></a>
+    <a href="calculators.html"><span>&#177;</span><span>Calc</span></a>
+    <a href="store.html"><span>&#9733;</span><span>Store</span></a>
+  </nav>
+
+  <aside id="cart-drawer" class="drawer hidden no-print"><div class="drawer-backdrop" id="cart-backdrop"></div><div class="drawer-panel"><div class="drawer-head"><h3>Your Digital Cart</h3><button type="button" class="modal-close" id="close-cart-btn">&times;</button></div><div id="cart-items" class="cart-items"></div><div class="drawer-foot"><div class="stat-row"><span>Order Total:</span><strong id="cart-total">&#8377;0 / $0</strong></div><button type="button" class="btn btn-primary full-width" id="proceed-checkout-btn">Proceed to Instant Checkout</button></div></div></aside>
+  <div id="app-modal" class="modal hidden no-print"><div class="modal-backdrop" id="modal-backdrop"></div><div class="modal-dialog card"><div class="modal-head"><h3 id="modal-title">Details</h3><button type="button" class="modal-close" id="modal-close">&times;</button></div><div id="modal-body"></div></div></div>
+  <div id="toast" class="toast hidden no-print"></div>
+
+  <script src="topics.js?v=18"></script>
+  <script src="app.js?v=20"></script>
+</body>
+</html>
