@@ -1624,3 +1624,38 @@ createStudio({
 });
 
 renderCart();
+
+// --- Smooth Scroll Reveals Across All Pages ---
+function initScrollReveals() {
+  const targets = document.querySelectorAll(
+    ".portal-card, .product-card, .card, .faq-item, .mission-media, .pillar-item, .cta-banner"
+  );
+  if (!targets.length) return;
+  if (!("IntersectionObserver" in window)) {
+    targets.forEach((el) => el.classList.add("is-visible"));
+    return;
+  }
+  const io = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          io.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.08, rootMargin: "0px 0px -24px 0px" }
+  );
+  targets.forEach((el, idx) => {
+    const rect = el.getBoundingClientRect();
+    if (rect.top < window.innerHeight * 0.92) {
+      el.classList.add("is-visible");
+    } else {
+      el.style.transitionDelay = `${Math.min((idx % 4) * 55, 165)}ms`;
+      el.classList.add("reveal-ready");
+      io.observe(el);
+    }
+  });
+}
+
+initScrollReveals();
