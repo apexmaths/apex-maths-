@@ -1659,3 +1659,48 @@ function initScrollReveals() {
 }
 
 initScrollReveals();
+
+// --- Content Protection: Disable Right-Click, Copy & View-Source Shortcuts ---
+function initContentProtection() {
+  let lastNotice = 0;
+  const notifyProtected = () => {
+    const now = Date.now();
+    if (now - lastNotice > 2500) {
+      lastNotice = now;
+      showToast("Content copying and right-click are disabled on ApexMath.");
+    }
+  };
+  const isEditable = (el) =>
+    el && (el.tagName === "INPUT" || el.tagName === "TEXTAREA" || el.tagName === "SELECT" || el.isContentEditable);
+
+  document.addEventListener("contextmenu", (e) => {
+    e.preventDefault();
+    notifyProtected();
+  });
+
+  document.addEventListener("copy", (e) => {
+    if (isEditable(e.target)) return;
+    e.preventDefault();
+    notifyProtected();
+  });
+
+  document.addEventListener("cut", (e) => {
+    if (isEditable(e.target)) return;
+    e.preventDefault();
+  });
+
+  document.addEventListener("dragstart", (e) => {
+    if (e.target && e.target.tagName === "IMG") e.preventDefault();
+  });
+
+  document.addEventListener("keydown", (e) => {
+    const key = (e.key || "").toLowerCase();
+    const ctrlOrMeta = e.ctrlKey || e.metaKey;
+    if (ctrlOrMeta && !isEditable(e.target) && (key === "c" || key === "x" || key === "a" || key === "u" || key === "s")) {
+      e.preventDefault();
+      notifyProtected();
+    }
+  });
+}
+
+initContentProtection();
