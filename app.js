@@ -1628,7 +1628,7 @@ renderCart();
 // --- Smooth Scroll Reveals Across All Pages ---
 function initScrollReveals() {
   const targets = document.querySelectorAll(
-    ".portal-card, .product-card, .card, .faq-item, .mission-media, .pillar-item, .cta-banner"
+    ".portal-card, .product-card, .card, .faq-item, .mission-showcase, .pillar-item, .cta-banner"
   );
   if (!targets.length) return;
   if (!("IntersectionObserver" in window)) {

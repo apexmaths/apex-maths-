@@ -6,7 +6,7 @@
   <title>ApexMath — US SAT/AP &amp; India Board Exam Math Platform</title>
   <meta name="description" content="Clean mathematical learning platform with separate portals for US SAT/AP &amp; Business Finance (USD) and India Class 9-12 CBSE/ICSE/State Board Prep (INR)." />
   <link rel="icon" type="image/svg+xml" href="assets/logo.svg?v=21" />
-  <link rel="stylesheet" href="styles.css?v=22" />
+  <link rel="stylesheet" href="styles.css?v=23" />
 </head>
 <body>
   <header class="site-header no-print">
@@ -49,11 +49,24 @@
         </div>
 
         <div class="hero-visual-card">
-          <img src="assets/math-hero-visual.jpg" alt="Geometric polyhedron, golden Fibonacci spiral, and parabolic mathematical coordinate wireframe" class="hero-visual-img" />
-          <div class="hero-visual-caption">
-            <span class="hero-math-tag">&#8747; Calculus &amp; SAT M2</span>
-            <span class="hero-math-tag">&#916; Board Math &amp; Science</span>
-            <span class="hero-math-tag">f(x) Conics &amp; Modeling</span>
+          <div class="hero-visual-top">
+            <span class="mini-pill">ApexMath Overview</span>
+            <span class="hero-formula-chip">y = a(x &minus; h)&sup2; + k &nbsp;&bull;&nbsp; &#8747; f(x) dx</span>
+          </div>
+          <img src="assets/math-hero-visual.jpg?v=23" alt="Geometric polyhedron, golden Fibonacci spiral, and parabolic mathematical coordinate wireframe" class="hero-visual-img" />
+          <div class="hero-showcase-links">
+            <a href="us-prep.html" class="hero-showcase-row">
+              <div><strong>US SAT, AP &amp; Quant ($)</strong><span>Multi-step Module 2 &amp; Calculus</span></div>
+              <span>&rarr;</span>
+            </a>
+            <a href="india-boards.html" class="hero-showcase-row">
+              <div><strong>India Boards 9&ndash;12 (&#8377;)</strong><span>Maths &amp; Science CBSE/ICSE PYQs</span></div>
+              <span>&rarr;</span>
+            </a>
+            <a href="graph-studio.html" class="hero-showcase-row">
+              <div><strong>10-Mode Geometry Grapher</strong><span>Conics, Circles, Triangles &amp; Trig</span></div>
+              <span>&rarr;</span>
+            </a>
           </div>
         </div>
       </div>
@@ -62,11 +75,57 @@
     <!-- About ApexMath & Our Motive -->
     <section class="section section-alt no-print" id="about-motive">
       <div class="container mission-grid">
-        <div class="mission-media">
-          <img src="assets/math-light-accent.jpg" alt="Minimalist geometric polyhedra, harmonic curves, and Cartesian axis artwork" />
-          <div class="mission-media-bar">
-            <span>ApexMath Educational Initiative</span>
-            <span>US ($) &bull; India (&#8377;)</span>
+        <div class="mission-showcase">
+          <div class="mission-visual-head">
+            <span class="mini-pill">Mathematical Visual Architecture</span>
+            <span class="hero-formula-chip">e<sup>i&pi;</sup> + 1 = 0</span>
+          </div>
+          <svg class="mission-svg-art" viewBox="0 0 480 280" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Coordinate axes, parabolic tangent, unit circle, and golden ratio geometric construction">
+            <defs>
+              <linearGradient id="mCurve" x1="40" y1="220" x2="440" y2="50" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#38bdf8"/>
+                <stop offset="55%" stop-color="#60a5fa"/>
+                <stop offset="100%" stop-color="#34d399"/>
+              </linearGradient>
+              <radialGradient id="mGlow" cx="62%" cy="48%" r="48%">
+                <stop offset="0%" stop-color="rgba(56,189,248,0.25)"/>
+                <stop offset="100%" stop-color="rgba(15,23,42,0)"/>
+              </radialGradient>
+            </defs>
+            <rect width="480" height="280" rx="14" fill="#081226"/>
+            <rect width="480" height="280" rx="14" fill="url(#mGlow)"/>
+            <!-- Fine Cartesian grid -->
+            <g stroke="rgba(148,163,184,0.14)" stroke-width="1">
+              <line x1="60" y1="20" x2="60" y2="260"/><line x1="120" y1="20" x2="120" y2="260"/>
+              <line x1="180" y1="20" x2="180" y2="260"/><line x1="240" y1="20" x2="240" y2="260"/>
+              <line x1="300" y1="20" x2="300" y2="260"/><line x1="360" y1="20" x2="360" y2="260"/>
+              <line x1="420" y1="20" x2="420" y2="260"/>
+              <line x1="20" y1="50" x2="460" y2="50"/><line x1="20" y1="100" x2="460" y2="100"/>
+              <line x1="20" y1="150" x2="460" y2="150"/><line x1="20" y1="200" x2="460" y2="200"/>
+              <line x1="20" y1="250" x2="460" y2="250"/>
+            </g>
+            <!-- Main Axes -->
+            <line x1="24" y1="185" x2="456" y2="185" stroke="rgba(148,163,184,0.45)" stroke-width="1.5"/>
+            <line x1="210" y1="20" x2="210" y2="260" stroke="rgba(148,163,184,0.45)" stroke-width="1.5"/>
+            <!-- Unit / Inscribed Circle & Right Triangle -->
+            <circle cx="330" cy="128" r="66" stroke="rgba(94,234,212,0.45)" stroke-width="1.6" stroke-dasharray="5 4"/>
+            <polygon points="274,162 386,162 356,74" fill="rgba(56,189,248,0.1)" stroke="#7dd3fc" stroke-width="2"/>
+            <!-- Parabolic / Sine Curve -->
+            <path d="M40 225 C110 225 145 72 210 72 C275 72 308 212 372 190 C406 178 430 112 452 62" stroke="url(#mCurve)" stroke-width="3" stroke-linecap="round"/>
+            <!-- Tangent Line -->
+            <line x1="120" y1="112" x2="310" y2="48" stroke="#fbbf24" stroke-width="1.6" stroke-dasharray="4 4"/>
+            <!-- Focal Vertices -->
+            <circle cx="210" cy="72" r="5" fill="#34d399" stroke="#081226" stroke-width="1.5"/>
+            <circle cx="356" cy="74" r="4.5" fill="#fbbf24"/>
+            <circle cx="274" cy="162" r="4.5" fill="#60a5fa"/>
+            <!-- Clean Math Labels -->
+            <text x="36" y="42" fill="#93c5fd" font-size="12" font-family="ui-monospace, monospace">f(x) = ax&#178; + bx + c</text>
+            <text x="322" y="218" fill="#5eead4" font-size="12" font-family="ui-monospace, monospace">sin&#178;&#952; + cos&#178;&#952; = 1</text>
+          </svg>
+          <div class="mission-stats-row">
+            <div class="mission-stat"><strong>65+</strong><span>Exam Topics</span></div>
+            <div class="mission-stat"><strong>10</strong><span>Geometry Simulators</span></div>
+            <div class="mission-stat"><strong>100%</strong><span>Stepwise Proof Keys</span></div>
           </div>
         </div>
 
